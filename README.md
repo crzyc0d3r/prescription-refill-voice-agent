@@ -10,7 +10,7 @@ Python 3.11 or newer:
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -B -m refill_agent replay
 python -B -m refill_agent replay --output artifacts/replay.json
@@ -53,19 +53,9 @@ The transport uses fixed `https://api.deepgram.com` endpoints, disables redirect
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[Recorded caller WAV] --> B[Nova-3 transcription]
-    T[Offline text turns] --> C[Explicit field parser]
-    B --> C
-    C --> D[Versioned refill details]
-    D --> E[Read-back and confirmation check]
-    E --> F[Flux TTS batch synthesis]
-    F --> G[Playable reply WAV]
-    E --> H[Local conversation JSON]
-```
+![Prescription Refill Voice Agent · Architecture and data flow](docs/architecture.svg)
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 | --- | --- |
