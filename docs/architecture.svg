@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="655" height="806" viewBox="0 0 655 806" role="img" aria-labelledby="title description">
+  <title id="title">Prescription Refill Voice Agent · Architecture and data flow</title>
+  <desc id="description">Recorded caller WAV → Nova-3 transcription. Offline text turns → Explicit field parser. Nova-3 transcription → Explicit field parser. Explicit field parser → Versioned refill details. Versioned refill details → Read-back and confirmation check. Read-back and confirmation check → Flux TTS batch synthesis. Flux TTS batch synthesis → Playable reply WAV. Read-back and confirmation check → Local conversation JSON.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-play" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M19 14v20l15-10z"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+  </defs>
+  <rect x="1" y="1" width="653" height="804" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M167,68.3 C167,77.85 167,88.44 167,98.66" class="edge-bg"/><path d="M167,68.3 C167,77.85 167,88.44 167,98.66" class="edge"/><polygon class="arrow" points="170.6,98.48 167,108.78 163.39,98.48"/></g>
+    <g class="gray"><path d="M393.79,181.29 C380.28,192.49 365.02,205.13 350.8,216.91" class="edge-bg"/><path d="M393.79,181.29 C380.28,192.49 365.02,205.13 350.8,216.91" class="edge"/><polygon class="arrow" points="353.44,219.4 343.21,223.2 348.84,213.85"/></g>
+    <g class="gray"><path d="M206.9,181.29 C220.32,192.49 235.46,205.13 249.58,216.91" class="edge-bg"/><path d="M206.9,181.29 C220.32,192.49 235.46,205.13 249.58,216.91" class="edge"/><polygon class="arrow" points="251.5,213.82 257.1,223.19 246.88,219.36"/></g>
+    <g class="gray"><path d="M300,294.29 C300,303.84 300,314.44 300,324.66" class="edge-bg"/><path d="M300,294.29 C300,303.84 300,314.44 300,324.66" class="edge"/><polygon class="arrow" points="303.6,324.47 300,334.77 296.39,324.47"/></g>
+    <g class="gray"><path d="M300,407.25 C300,416.72 300,427.26 300,437.54" class="edge-bg"/><path d="M300,407.25 C300,416.72 300,427.26 300,437.54" class="edge"/><polygon class="arrow" points="303.6,437.52 300,447.82 296.39,437.52"/></g>
+    <g class="gray"><path d="M249.03,528.32 C233.39,539.77 216.09,552.45 200.07,564.18" class="edge-bg"/><path d="M249.03,528.32 C233.39,539.77 216.09,552.45 200.07,564.18" class="edge"/><polygon class="arrow" points="202.3,567.02 191.86,570.2 198.04,561.2"/></g>
+    <g class="gray"><path d="M143,641.29 C143,650.84 143,661.43 143,671.65" class="edge-bg"/><path d="M143,641.29 C143,650.84 143,661.43 143,671.65" class="edge"/><polygon class="arrow" points="146.6,671.47 143,681.77 139.39,671.47"/></g>
+    <g class="gray"><path d="M351.3,528.32 C367.03,539.77 384.44,552.45 400.56,564.18" class="edge-bg"/><path d="M351.3,528.32 C367.03,539.77 384.44,552.45 400.56,564.18" class="edge"/><polygon class="arrow" points="402.64,561.23 408.84,570.21 398.39,567.06"/></g>
+    <g class="ink"><rect class="node" x="37" y="-0.01" width="260" height="68" rx="14"/><circle class="well" cx="68" cy="33.99" r="20"/><use xlink:href="#i-doc" transform="translate(54.8,20.79) scale(.55)"/><text x="188" y="39.99" class="main">Recorded caller WAV</text></g>
+    <g class="blue"><rect class="node" x="38.5" y="112.99" width="257" height="68" rx="14"/><circle class="well" cx="69.5" cy="146.99" r="20"/><use xlink:href="#i-file" transform="translate(56.3,133.79) scale(.55)"/><text x="188" y="152.99" class="main">Nova-3 transcription</text></g>
+    <g class="ink"><rect class="node" x="322" y="112.99" width="224" height="68" rx="14"/><circle class="well" cx="353" cy="146.99" r="20"/><use xlink:href="#i-doc" transform="translate(339.8,133.79) scale(.55)"/><text x="455" y="152.99" class="main">Offline text turns</text></g>
+    <g class="blue"><rect class="node" x="179.5" y="225.99" width="241" height="68" rx="14"/><circle class="well" cx="210.5" cy="259.99" r="20"/><use xlink:href="#i-filter" transform="translate(197.3,246.79) scale(.55)"/><text x="321" y="265.99" class="main">Explicit field parser</text></g>
+    <g class="blue"><rect class="node" x="165.5" y="338.98" width="269" height="68" rx="14"/><circle class="well" cx="196.5" cy="372.98" r="20"/><use xlink:href="#i-stack" transform="translate(183.3,359.78) scale(.55)"/><text x="321" y="378.98" class="main">Versioned refill details</text></g>
+    <g class="violet"><rect class="node" x="178.5" y="451.98" width="243" height="76" rx="14"/><circle class="well" cx="209.5" cy="489.98" r="20"/><use xlink:href="#i-shield" transform="translate(196.3,476.78) scale(.55)"/><text x="321" y="484.48" class="main">Read-back and</text><text x="321" y="507.48" class="main">confirmation check</text></g>
+    <g class="blue"><rect class="node" x="0" y="572.98" width="286" height="68" rx="14"/><circle class="well" cx="31" cy="606.98" r="20"/><use xlink:href="#i-play" transform="translate(17.8,593.78) scale(.55)"/><text x="164" y="612.98" class="main">Flux TTS batch synthesis</text></g>
+    <g class="green"><rect class="node" x="19.5" y="685.98" width="247" height="68" rx="14"/><circle class="well" cx="50.5" cy="719.98" r="20"/><use xlink:href="#i-check" transform="translate(37.3,706.78) scale(.55)"/><text x="164" y="725.98" class="main">Playable reply WAV</text></g>
+    <g class="green"><rect class="node" x="313" y="572.98" width="290" height="68" rx="14"/><circle class="well" cx="344" cy="606.98" r="20"/><use xlink:href="#i-check" transform="translate(330.8,593.78) scale(.55)"/><text x="479" y="612.98" class="main">Local conversation JSON</text></g>
+  </g>
+</svg>
